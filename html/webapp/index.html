@@ -1,31 +1,31 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <title>More Holes</title>
   <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  <meta id="gameViewport" name="viewport" content="width=device-width initial-scale=1">
+  <meta id="gameViewport" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#291a12">
   <link href="styles.css" rel="stylesheet" type="text/css">
 </head>
 
 <body>
-<a class="superdev" href="javascript:%7B%20window.__gwt_bookmarklet_params%20%3D%20%7B'server_url'%3A'http%3A%2F%2Flocalhost%3A9876%2F'%7D%3B%20var%20s%20%3D%20document.createElement('script')%3B%20s.src%20%3D%20'http%3A%2F%2Flocalhost%3A9876%2Fdev_mode_on.js'%3B%20void(document.getElementsByTagName('head')%5B0%5D.appendChild(s))%3B%7D">&#8635;</a>
+<div id="loading">Loading More Holes…</div>
 <div align="center" id="embed-html"></div>
 <script type="text/javascript" src="html/html.nocache.js"></script>
-</body>
-
 <script>
-function handleMouseDown(evt) {
-  evt.preventDefault();
-  evt.stopPropagation();
-  window.focus();
-}
-
-function handleMouseUp(evt) {
-  evt.preventDefault();
-  evt.stopPropagation();
-}
-document.addEventListener('contextmenu', event => event.preventDefault());
-document.getElementById('embed-html').addEventListener('mousedown', handleMouseDown, false);
-document.getElementById('embed-html').addEventListener('mouseup', handleMouseUp, false);
+// Keeps taps and drags on the game instead of scrolling, zooming or selecting the page, and gives it the keyboard.
+document.addEventListener('contextmenu', function (event) { event.preventDefault(); });
+document.addEventListener('touchmove', function (event) { event.preventDefault(); }, { passive: false });
+document.addEventListener('touchstart', function (event) {
+  if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
+document.getElementById('embed-html').addEventListener('mousedown', function () { window.focus(); });
+new MutationObserver(function (changes, observer) {
+  if (document.querySelector('#embed-html canvas')) {
+    document.getElementById('loading').remove();
+    observer.disconnect();
+  }
+}).observe(document.getElementById('embed-html'), { childList: true, subtree: true });
 </script>
+</body>
 </html>

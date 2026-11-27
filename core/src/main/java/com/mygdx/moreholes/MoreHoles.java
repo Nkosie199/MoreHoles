@@ -2,35 +2,46 @@ package com.mygdx.moreholes;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.mygdx.moreholes.view.Layout;
+import com.badlogic.gdx.graphics.Color;
+import com.mygdx.moreholes.ui.Canvas;
+import com.mygdx.moreholes.ui.HelpScreen;
+import com.mygdx.moreholes.ui.SettingsScreen;
 
-/** Holds what every screen shares (the view, renderers and font) and starts on the title screen. */
+/** Holds what every screen shares and moves between the menu, help, settings and a game. */
 public class MoreHoles extends Game {
-    private FitViewport viewport;
-    private ShapeRenderer shapes;
-    private SpriteBatch batch;
-    private BitmapFont font;
+    static final Color BACKGROUND = new Color(0.16f, 0.1f, 0.07f, 1f);
+
+    private Canvas canvas;
+    private GameSettings settings;
+    private BestScore bestScore;
 
     @Override
     public void create() {
-        viewport = new FitViewport(Layout.WIDTH, Layout.HEIGHT);
-        shapes = new ShapeRenderer();
-        batch = new SpriteBatch();
-        font = new BitmapFont(Gdx.files.internal("calibri.fnt"), Gdx.files.internal("calibri.png"), false);
-        showTitle();
+        canvas = new Canvas("calibri");
+        Preferences store = Gdx.app.getPreferences("more-holes");
+        settings = new GameSettings(store);
+        bestScore = new BestScore(store);
+        Gdx.input.setCatchKey(Keys.BACK, true);
+        showMenu();
     }
 
-    void showTitle() {
-        setScreen(new TitleScreen(this));
+    void showMenu() {
+        setScreen(new MenuScreen(this));
     }
 
     void startGame() {
         setScreen(new PlayScreen(this));
+    }
+
+    void showHelp() {
+        setScreen(new HelpScreen(canvas, BACKGROUND, HowToPlay.GOAL, HowToPlay.ROWS, this::showMenu));
+    }
+
+    void showSettings() {
+        setScreen(new SettingsScreen(canvas, BACKGROUND, settings.all(), this::showMenu));
     }
 
     @Override
@@ -42,43 +53,29 @@ public class MoreHoles extends Game {
         }
     }
 
-    /** Applies the shared view and points both renderers at it. */
-    void beginFrame() {
-        viewport.apply();
-        shapes.setProjectionMatrix(viewport.getCamera().combined);
-        batch.setProjectionMatrix(viewport.getCamera().combined);
-    }
-
     @Override
     public void resize(int width, int height) {
-        viewport.update(width, height, true);
+        canvas.resize(width, height);
         super.resize(width, height);
     }
 
     @Override
     public void dispose() {
-        super.dispose();
         if (getScreen() != null) {
             getScreen().dispose();
         }
-        shapes.dispose();
-        batch.dispose();
-        font.dispose();
+        canvas.dispose();
     }
 
-    FitViewport viewport() {
-        return viewport;
+    Canvas canvas() {
+        return canvas;
     }
 
-    ShapeRenderer shapes() {
-        return shapes;
+    GameSettings settings() {
+        return settings;
     }
 
-    SpriteBatch batch() {
-        return batch;
-    }
-
-    BitmapFont font() {
-        return font;
+    BestScore bestScore() {
+        return bestScore;
     }
 }

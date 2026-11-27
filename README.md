@@ -19,22 +19,32 @@ runs in a browser and on a desktop.
 
 Holes are the whole game: Molly needs them to breathe and eat, and every hole is a way in for snakes.
 
+## Screens
+
+- **Menu**: Molly, Play, How to play, Settings, and the best score on this device.
+- **How to play**: the goal, and every on-screen button next to the keys that do the same.
+- **Settings** (saved in the browser): on-screen buttons (Auto shows them on touch screens, Always, Off) and speed
+  (Gentle slows the whole world down, Normal).
+- **Pause** (the pause button at the top right, P or Esc, or leaving the tab): Keep playing, Start again, Menu.
+- **Game over**: what got Molly, the day and score, "New best!" when it is one, Dig again and Menu.
+
 ## Controls
 
-| | Keyboard (desktop and browser) | Touch (phones and tablets) |
-|---|---|---|
-| Move, and dig by moving into soil | Arrows or WASD | Hold your finger where Molly should go |
-| Pack dirt into the tunnel behind Molly | Space | Tap Molly |
-| Pause / carry on | P or Esc | Tap the top bar |
-| Start, or play again after game over | Enter or Space | Tap anywhere |
+| | Keyboard | On-screen buttons | Touching the field |
+|---|---|---|---|
+| Move, and dig by moving into soil | Arrows or WASD (hold) | Arrow pad (hold) | Hold where Molly should go |
+| Pack dirt into the tunnel behind Molly | Space or E | Pack dirt | Tap Molly |
+| Pause | P or Esc | Pause (top right) | |
+| Menus | Up / Down to choose, Enter or Space to pick, Esc to go back | Tap | |
 
-Molly earns one dirt per tile dug and can carry five.
+The arrow pad and Pack dirt sit under the game when the phone is upright, and either side of it when it is sideways,
+so fingers never cover the field. Several fingers work at once. Molly earns one dirt per tile dug and can carry five.
 
 ## Platforms
 
-- **Browser** (what LuckyB players get): fills the window and keeps its square shape, so it works in portrait and
-  landscape. On a desktop browser, click the game once so it gets the keyboard. On a phone use the touch controls.
-- **Desktop** (Windows, macOS, Linux): a 640x640 window, keyboard only.
+- **Browser** (what LuckyB players get): fills the window and keeps the game's shape. On a desktop browser, click the
+  game once so it gets the keyboard.
+- **Desktop** (Windows, macOS, Linux): a 640x640 window.
 
 ## Build and run
 
@@ -57,5 +67,6 @@ process is in LuckyB's `docs/HOST_YOUR_GAME.md`.
 - `core/.../world`: the rules, with no drawing (`World` ties together `Burrow`, `Molly`, `Snake`, `Human`, `Bird`,
   `Food`, `DayClock` and `Difficulty`).
 - `core/.../view`: draws a `World`.
-- `core/...`: the screens and controls.
+- `core/...`: the screens (`MenuScreen`, `PlayScreen`), layout and controls.
+- `core/.../ui`: buttons, menus, How to play and Settings screens, shared with Stack Attack.
 - `lwjgl3`: desktop launcher. `html`: browser launcher (GWT).
