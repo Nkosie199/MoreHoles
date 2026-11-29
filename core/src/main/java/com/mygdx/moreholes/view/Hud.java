@@ -9,14 +9,17 @@ import com.mygdx.moreholes.world.Burrow;
 import com.mygdx.moreholes.world.Molly;
 import com.mygdx.moreholes.world.World;
 
-/** The strip above the field (day, score, health, air, food, dirt) and the warnings and day banner over it. */
+/**
+ * The strip above the field (day, score, health, air, food, dirt, with room at its right end for the pause button)
+ * and the warnings and day banner over it.
+ */
 class Hud {
     private static final float TOP = Layout.FIELD_HEIGHT;
     private static final float BAR_Y = TOP + 14;
-    private static final float BAR_WIDTH = 120;
+    private static final float BAR_WIDTH = 95;
     private static final float BAR_HEIGHT = 14;
-    private static final float[] BAR_X = {150, 290, 430};
-    private static final float DIRT_X = 575;
+    private static final float[] BAR_X = {140, 250, 360};
+    private static final float DIRT_X = 470;
     private static final float PIP = 10;
     private static final float BANNER_SECONDS = 2.5f;
     private static final float LOW_AIR = 40f;
