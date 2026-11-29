@@ -1,11 +1,11 @@
 d:assets:assets:0:application/unknown:1
-i:molly_rightview.png:molly_rightview-136ee4ef21e2aac3687de21fef6737a4.png:1721:image/png:1
-i:molly_leftview.png:molly_leftview-5f5fddb1e776fb570d8ad47c7410e12d.png:1726:image/png:1
-i:calibri.png:calibri-052854a16c2670dce20aeeeaeb810858.png:15008:image/png:1
 i:molly_uprightview.png:molly_uprightview-59b0ba1c97514a53a712a840fad4232e.png:1739:image/png:1
+t:assets.txt:assets-b3cf1e66de76035a865fddc42c4426b0.txt:109:text/plain:1
 i:molly_downrightview.png:molly_downrightview-89bc2327a084cf9cd97e02dc90e30291.png:1736:image/png:1
-t:assets.txt:assets-e139d7c292b690057e718527baf85158.txt:109:text/plain:1
 t:calibri.fnt:calibri-1c69d8ad67e5e5acc5cb97932dff2521.fnt:22566:application/unknown:1
+i:molly_leftview.png:molly_leftview-5f5fddb1e776fb570d8ad47c7410e12d.png:1726:image/png:1
+i:molly_rightview.png:molly_rightview-136ee4ef21e2aac3687de21fef6737a4.png:1721:image/png:1
+i:calibri.png:calibri-052854a16c2670dce20aeeeaeb810858.png:15008:image/png:1
 t:com/badlogic/gdx/graphics/g3d/particles/particles.fragment.glsl:particles.fragment-b90524761fdf09b0a836056d590c30b8.glsl:820:application/unknown:1
 t:com/badlogic/gdx/graphics/g3d/particles/particles.vertex.glsl:particles.vertex-f25b8b2fae10b9bfa09bfdd484923148.glsl:2886:application/unknown:1
 t:com/badlogic/gdx/graphics/g3d/shaders/default.fragment.glsl:default.fragment-e1c018bd48044c8b67c7bbc53145e540.glsl:5874:application/unknown:1
